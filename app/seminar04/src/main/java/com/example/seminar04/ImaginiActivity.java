@@ -85,14 +85,14 @@ public class ImaginiActivity extends AppCompatActivity {
                                 lista, R.layout.item_imagini);
                         lv.setAdapter(adapter);
 
-                        lv.setOnItemClickListener(new AdapterView.OnItemClickListener() {
-                            @Override
-                            public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
-                                Intent it = new Intent(getApplicationContext(), WebViewActivity.class);
-                                it.putExtra("link", lista.get(i).getLink());
-                                startActivity(it);
-                            }
-                        });
+//                        lv.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+//                            @Override
+//                            public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
+//                                //Intent it = new Intent(getApplicationContext(), WebViewActivity.class);
+//                                it.putExtra("link", lista.get(i).getLink());
+//                                startActivity(it);
+//                            }
+//                        });
                     }
                 });
             }

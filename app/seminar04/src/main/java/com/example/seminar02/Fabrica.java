@@ -3,8 +3,16 @@ package com.example.seminar02;
 import android.os.Parcel;
 import android.os.Parcelable;
 
+import androidx.room.Entity;
+import androidx.room.Ignore;
+import androidx.room.PrimaryKey;
+
+@Entity
 public class Fabrica implements Parcelable {
 
+    @PrimaryKey(autoGenerate = true)
+
+    private int id;
     int nrAngajati;
     String numeFabrica;
     int codFabrica;
@@ -25,8 +33,11 @@ public class Fabrica implements Parcelable {
         return 0;
     }
 
+
+    @Ignore
     protected Fabrica(Parcel in)
     {
+        id=in.readInt();
         nrAngajati=in.readInt();
         numeFabrica=in.readString();
         codFabrica=in.readInt();
@@ -37,6 +48,7 @@ public class Fabrica implements Parcelable {
     @Override
     public void writeToParcel(Parcel dest, int flags)
     {
+        dest.writeInt(id);
         dest.writeInt(nrAngajati);
         dest.writeString(numeFabrica);
         dest.writeInt(codFabrica);
@@ -74,9 +86,18 @@ public class Fabrica implements Parcelable {
         return lucreazaInTure;
     }
 
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
     @Override
     public String toString() {
         return "Fabrica{" +
+                "id" + id +
                 "nrAngajati=" + nrAngajati +
                 ", numeFabrica='" + numeFabrica + '\'' +
                 ", codFabrica=" + codFabrica +

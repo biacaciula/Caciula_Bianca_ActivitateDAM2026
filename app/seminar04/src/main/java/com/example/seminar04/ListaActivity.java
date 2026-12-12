@@ -36,7 +36,7 @@ public class ListaActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-        lista=getIntent().getParcelableArrayListExtra("lista");
+        lista=new ArrayList<>(MainActivity.database.fabricaDAO().getAllFabrici());
         ListView listView=findViewById(R.id.lista_lv);
         //ArrayAdapter<Fabrica>adapter=new ArrayAdapter<>(this, android.R.layout.simple_list_item_1,lista);
         //listView.setAdapter(adapter);
@@ -53,11 +53,13 @@ public class ListaActivity extends AppCompatActivity {
         });
 
         listView.setOnItemLongClickListener((parent,view,position,id)->{
+            Fabrica deSters = lista.get(position);
+            MainActivity.database.fabricaDAO().delete(deSters);
             lista.remove(position);
             adapter.notifyDataSetChanged();
             Intent it = new Intent();
-            it.putParcelableArrayListExtra("lista",lista);
-            setResult(RESULT_OK,it);
+            it.putParcelableArrayListExtra("lista", lista);
+            setResult(RESULT_OK, it);
             return true;
         });
     }
